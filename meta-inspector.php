@@ -7,7 +7,7 @@
  * Text Domain:     meta-inspector
  * Version:         1.3.0
  * Requires at least: 6.5
- * Tested up to:    7.1
+ * Tested up to: 7.1.5
  * Requires PHP:    8.3
  *
  * @package         Meta_Inspector
