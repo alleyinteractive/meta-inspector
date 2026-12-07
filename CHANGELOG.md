@@ -2,6 +2,10 @@
 
 All notable changes to `meta-inspector` will be documented in this file.
 
+## 1.3.1 - 2026-12-07
+
+- Unserialize meta values without instantiating objects, so viewing meta never runs code from a stored object.
+
 ## 1.3.0 - 2026-11-06
 
 - Bump PHP version requirement to 8.3 and test against PHP 8.3, 8.4, and 8.5.
