@@ -99,7 +99,8 @@ abstract class WP_Object {
 		foreach ( $meta as $key => $values ) {
 			foreach ( (array) $values as $value ) {
 				if ( is_string( $value ) && is_serialized( $value ) ) {
-					$value = maybe_unserialize( $value );
+					// Never instantiate objects from meta, which any meta author controls.
+					$value = @unserialize( $value, [ 'allowed_classes' => false ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged, Generic.PHP.NoSilencedErrors.Forbidden
 				}
 
 				$data[] = [ $key, $value ];
