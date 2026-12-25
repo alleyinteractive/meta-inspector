@@ -74,13 +74,9 @@ class Post extends WP_Object {
 			return;
 		}
 
-		// Loop through taxonomies and terms and build data array.
+		$data = [];
+
 		foreach ( $taxonomies as $taxonomy ) {
-
-			// Reset data for this taxonomy.
-			$data = [];
-
-			// Get all terms.
 			$terms = wp_get_post_terms(
 				$this->object_id,
 				$taxonomy,
@@ -93,44 +89,12 @@ class Post extends WP_Object {
 				continue;
 			}
 
-			// Build data array [ id, name, slug, taxonomy ].
-			foreach ( $terms as $term ) {
-				$data[] = [
-					$term->term_id,
-					$term->name,
-					$term->slug,
-					$term->taxonomy,
-				];
-			}
-
-			$taxonomy_object = get_taxonomy( $taxonomy );
-
-			if ( empty( $taxonomy_object ) ) {
-				continue;
-			}
-
-			$label = $taxonomy_object->label ?: ucfirst( $taxonomy );
-
-			// For taxonomies with 'Tags' as the label (the default label for
-			// taxonomies), append the taxonomy name to avoid confusion.
-			if ( 'Tags' === $label && 'post_tag' !== $taxonomy ) {
-				$label .= " ({$taxonomy})";
-			}
-
-			( new Table(
-				$data,
-				[
-					__( 'ID', 'meta-inspector' ),
-					__( 'Name', 'meta-inspector' ),
-					__( 'Slug', 'meta-inspector' ),
-					__( 'Taxonomy', 'meta-inspector' ),
-				],
-				sprintf(
-					/* translators: %s: taxonomy name */
-					__( 'Taxonomy: %s', 'meta-inspector' ),
-					$label,
-				),
-			) )->render();
+			$data[ $taxonomy ] = array_map(
+				fn ( \WP_Term $term ) => [ $term->name, $term->slug, $term->term_id ],
+				$terms
+			);
 		}
+
+		$this->render_terms_table( $data );
 	}
 }
