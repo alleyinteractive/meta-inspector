@@ -24,21 +24,18 @@ class Comment extends WP_Object {
 	 * Initialize class.
 	 */
 	protected function __construct() {
-		add_action( 'add_meta_boxes', [ $this, 'add_meta_boxes' ] );
+		add_action( 'add_meta_boxes_comment', [ $this, 'add_meta_boxes' ] );
 	}
 
 	/**
 	 * Add meta boxes to the comment edit screen.
+	 *
+	 * @param \WP_Comment $comment Comment being edited.
 	 */
-	public function add_meta_boxes(): void {
-
-		// Bail if we don't have comments.
-		if ( ! have_comments() ) {
-			return;
-		}
+	public function add_meta_boxes( \WP_Comment $comment ): void {
 
 		// Store comment ID.
-		$this->object_id = (int) get_comment_ID();
+		$this->object_id = (int) $comment->comment_ID;
 
 		// Comment meta.
 		add_meta_box(
