@@ -120,6 +120,37 @@ abstract class WP_Object {
 	}
 
 	/**
+	 * Render a table of terms, with a row for each term.
+	 *
+	 * The name of the taxonomy is only on the row of its first term.
+	 * Taxonomies without terms have an empty row, like meta without a value.
+	 *
+	 * @param array<string, array<int, array{string, string, int}>> $terms Name, slug and ID of each term, keyed by taxonomy.
+	 */
+	protected function render_terms_table( array $terms ): void {
+		ksort( $terms );
+
+		$data = [];
+
+		foreach ( $terms as $taxonomy => $rows ) {
+			foreach ( array_values( $rows ?: [ [ '', '', '' ] ] ) as $i => $row ) {
+				$data[] = [ 0 === $i ? $taxonomy : '', ...$row ];
+			}
+		}
+
+		( new Table(
+			$data,
+			[
+				__( 'Taxonomy', 'meta-inspector' ),
+				__( 'Name', 'meta-inspector' ),
+				__( 'Slug', 'meta-inspector' ),
+				__( 'ID', 'meta-inspector' ),
+			],
+			'',
+		) )->render();
+	}
+
+	/**
 	 * Read a numeric object ID from the current request's query string.
 	 *
 	 * @param string $key Query string key.

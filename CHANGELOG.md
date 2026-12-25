@@ -2,6 +2,16 @@
 
 All notable changes to `meta-inspector` will be documented in this file.
 
+## Unreleased
+
+- Use WordPress's own styles for the copy and expand buttons, so that they follow the admin's design and color scheme.
+- Use the admin's lighter gray for values, and keep text from showing behind the expand button.
+- Long values can be collapsed again after expanding them.
+- Show the copy and expand buttons when they are reached by keyboard.
+- Fix long values not being collapsed when their panel was closed as the page loaded, such as in the block editor.
+- Show terms in one table that looks like the meta table, instead of one table per taxonomy. Taxonomies are sorted by name.
+- Align the headings, keys and values of the tables.
+
 ## 1.3.1 - 2026-12-07
 
 - Unserialize meta values without instantiating objects, so viewing meta never runs code from a stored object.

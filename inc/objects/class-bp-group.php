@@ -83,26 +83,17 @@ class BP_Group extends WP_Object {
 			return;
 		}
 
-		// Loop through taxonomies and terms and build data array.
+		$data = [];
+
 		foreach ( $taxonomies as $taxonomy ) {
+			$data[ $taxonomy->name ] = [];
 
-			$taxonomy_object = get_taxonomy( $taxonomy->name );
-
-			if ( empty( $taxonomy_object ) ) {
-				continue;
-			}
-
-			// Reset data for this taxonomy.
-			$data = [];
-
-			// Get all terms.
 			$terms = bp_get_object_terms(
 				$this->object_id,
 				$taxonomy->name,
 				[ 'hide_empty' => false ]
 			);
 
-			// Build data array [ id, name, slug, taxonomy ].
 			foreach ( $terms as $term ) {
 				if ( ! $term instanceof \WP_Term ) {
 					continue;
@@ -112,28 +103,10 @@ class BP_Group extends WP_Object {
 				$singular_name = get_term_meta( $term->term_id, 'bp_type_singular_name', true );
 				$term_name     = is_string( $singular_name ) && '' !== $singular_name ? $singular_name : $term->name;
 
-				$data[] = [
-					$term->term_id,
-					$term_name,
-					$term->slug,
-					$term->taxonomy,
-				];
+				$data[ $taxonomy->name ][] = [ $term_name, $term->slug, $term->term_id ];
 			}
-
-			( new Table(
-				$data,
-				[
-					__( 'ID', 'meta-inspector' ),
-					__( 'Name', 'meta-inspector' ),
-					__( 'Slug', 'meta-inspector' ),
-					__( 'Taxonomy', 'meta-inspector' ),
-				],
-				sprintf(
-					/* translators: %s: taxonomy name */
-					__( 'Taxonomy: %s', 'meta-inspector' ),
-					$taxonomy_object->label ?: ucfirst( $taxonomy->name ),
-				),
-			) )->render();
 		}
+
+		$this->render_terms_table( $data );
 	}
 }
