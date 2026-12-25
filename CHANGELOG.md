@@ -2,6 +2,10 @@
 
 All notable changes to `meta-inspector` will be documented in this file.
 
+## Unreleased
+
+- Fix the comment meta panel never showing on the comment edit screen.
+
 ## 1.3.1 - 2026-12-07
 
 - Unserialize meta values without instantiating objects, so viewing meta never runs code from a stored object.
